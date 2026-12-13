@@ -1,0 +1,6 @@
+# Copy to backend.hcl and fill in the bucket from: terraform -chdir=bootstrap output backend_hcl
+bucket       = "eks-starter-tfstate-<ACCOUNT_ID>-eu-west-2"
+key          = "infra/terraform.tfstate"
+region       = "eu-west-2"
+encrypt      = true
+use_lockfile = true
