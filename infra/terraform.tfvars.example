@@ -5,3 +5,10 @@ environment        = "dev"
 vpc_cidr           = "10.0.0.0/16"
 az_count           = 3
 single_nat_gateway = true
+
+# EKS
+kubernetes_version = "1.37"                # check EKS's current default (see variables.tf)
+admin_cidrs        = ["203.0.113.10/32"]   # your IP: curl -s https://checkip.amazonaws.com
+# node_instance_types       = ["t4g.medium"]
+# node_desired_size         = 2
+# enable_control_plane_logs = false

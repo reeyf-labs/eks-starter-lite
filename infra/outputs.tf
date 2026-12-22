@@ -19,6 +19,21 @@ output "nat_public_ips" {
 }
 
 output "cluster_name" {
-  description = "Name the EKS cluster will use (added in the next step)."
-  value       = local.cluster_name
+  description = "Name of the EKS cluster."
+  value       = module.eks.cluster_name
+}
+
+output "cluster_endpoint" {
+  description = "Kubernetes API endpoint."
+  value       = module.eks.cluster_endpoint
+}
+
+output "cluster_version" {
+  description = "Kubernetes version the cluster runs."
+  value       = module.eks.cluster_version
+}
+
+output "configure_kubectl" {
+  description = "Run this to point kubectl at the cluster."
+  value       = "aws eks update-kubeconfig --region ${var.region} --name ${module.eks.cluster_name}"
 }
